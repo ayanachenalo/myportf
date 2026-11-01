@@ -1,38 +1,53 @@
 {% extends 'base.html' %}
 
-{% block title %}Admin Login | Ayana Chenalew{% endblock %}
+{% block title %}Admin Login{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto py-24">
-    <div class="glass-card bg-gray-900/90 border border-gray-800 rounded-3xl p-8 md:p-10 shadow-2xl space-y-6">
-        
-        <div class="text-center space-y-2">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-950 border border-indigo-800/60 flex items-center justify-center text-indigo-400 text-xl font-bold mb-2 shadow-inner">
-                🔐
-            </div>
-            <h2 class="text-2xl font-black text-white">Admin Login</h2>
-            <p class="text-xs text-gray-400">Sign in to manage your portfolio dashboard.</p>
+<div class="container">
+    <div class="form-container">
+        <div class="form-blob">
+            <!-- Flask static file path for images -->
+            <img src="{{ url_for('static', filename='images/email.png') }}" class="blob-image blob-image--1">
+            <img src="{{ url_for('static', filename='images/blo.svg') }}" class="blob-image blob-image--2">
+            <img src="{{ url_for('static', filename='images/blo.svg') }}" class="blob-image blob-image--3"> 
         </div>
-        
-        <form action="/login" method="POST" class="space-y-4">
-            <div>
-                <label class="block text-xs font-medium text-gray-300 mb-1.5">Username</label>
-                <input type="text" name="username" required placeholder="Enter username" 
-                       class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition">
+
+        <div class="form-header">
+            <p>Please enter your details</p>
+            <h1>Welcome back Admin</h1>
+        </div>
+
+        <form class="form-box" method="POST">
+            <div class="input-group">
+                <input type="text" name="username" id="username" class="input-feild" placeholder="" required>
+                <label for="username" class="floating-label">Username</label> 
             </div>
 
-            <div>
-                <label class="block text-xs font-medium text-gray-300 mb-1.5">Password</label>
-                <input type="password" name="password" required placeholder="••••••••••••" 
-                       class="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition">
+            <div class="input-group">
+                <input type="password" name="password" id="password" class="input-feild" placeholder="" required>
+                <label for="password" class="floating-label">Password</label> 
+                
+                <div class="eye-icon" onclick="togglepassword()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye-off preview-icon"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+                </div>
             </div>
 
-            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 rounded-xl text-sm shadow-lg shadow-indigo-600/25 transition duration-200 flex items-center justify-center gap-2">
-                <span>Sign In</span>
-                <span>&rarr;</span>
-            </button>
+            <button type="submit" class="submit-btn">Sign in</button> 
         </form>
-
     </div>
 </div>
+
+<script>
+    function togglepassword(){
+        const passwordInput = document.getElementById("password");
+        const eyeIcon = document.querySelector(".eye-icon");
+        if (passwordInput.type === "password"){
+            passwordInput.type = "text";
+            eyeIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye preview-icon"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
+        } else {
+            passwordInput.type = "password"; 
+            eyeIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye-off preview-icon"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>';
+        }
+    }
+</script>
 {% endblock %}
