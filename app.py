@@ -14,11 +14,9 @@ from flask_sqlalchemy import SQLAlchemy
 from google import genai
 from werkzeug.security import check_password_hash, generate_password_hash
 
-# 1. APP & DATABASE CONFIGURATION
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "my-portfolio-secret-key-12345")
 
-# Local irratti SQLite, Render/Neon irratti DATABASE_URL (PostgreSQL) fayyadama
 database_url = (os.environ.get("DATABASE_URL") or "").strip().strip('"').strip("'")
 
 if database_url:
@@ -29,13 +27,16 @@ if database_url:
     app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 else:
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
-    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_pre_ping": True,
     "pool_recycle": 300,
-     }
+}
 
-    db = SQLAlchemy(app)
+# db MUST be defined BEFORE class User / Project / Message
+db = SQLAlchemy(app)
+
 
 # 2. AI ASSISTANT CONFIGURATION
 PORTFOLIO_CONTEXT = """
