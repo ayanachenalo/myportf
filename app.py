@@ -1,4 +1,5 @@
 import os
+app = Flask(__name__)
 import traceback
 
 from flask import Flask, flash, jsonify, redirect, render_template, request, url_for
@@ -22,7 +23,8 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "my-portfolio-secret-key-12345")
 
 # Local irratti SQLite, Render/Neon irratti DATABASE_URL (PostgreSQL) fayyadama
-database_url = os.environ.get("DATABASE_URL")
+database_url = (os.environ.get("DATABASE_URL") or "").strip().strip('"').strip("'")
+
 if database_url:
     if database_url.startswith("postgres://"):
         database_url = database_url.replace("postgres://", "postgresql://", 1)
@@ -31,13 +33,12 @@ else:
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_pre_ping": True,
     "pool_recycle": 300,
 }
-db = SQLAlchemy(app)
 
+db = SQLAlchemy(app)
 
 # ---------------------------------------------------------------------------
 # 2. AI ASSISTANT CONFIGURATION
