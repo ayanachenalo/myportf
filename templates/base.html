@@ -9,78 +9,252 @@
     <!-- Flask Static CSS Integration -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
-
 </head>
-<body class="bg-[#fffffc] text-gray-100 font-sans antialiased selection:bg-indigo-500 selection:text-white relative overflow-x-hidden min-h-screen flex flex-col justify-between">
+<body class="bg-[#fffffc] text-stone-900 font-sans antialiased selection:bg-indigo-500 selection:text-white relative overflow-x-hidden min-h-screen flex flex-col justify-between">
 
     <!-- AMBIENT BACKGROUND GLOW BLOBS -->
     <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none animate-blob"></div>
     <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none animate-blob animation-delay-2000"></div>
 
     <!-- Navbar -->
-<nav class="sticky top-0 z-50 backdrop-blur-md bg-[#FBD8BC] border-b border-gray-800/80 px-6 py-4">
-    <div class="max-w-6xl mx-auto flex justify-between items-center">
-        <!-- Logo / Sunqee Maqaa -->
-        <a href="/" class="text-2xl font-bold bg-gradient-to-r from-amber-700 via-orange-800 to-rose-900 bg-clip-text text-transparent">
-            Ayana Chenalew Wakjira
-        </a>
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-[#FBD8BC]/95 border-b border-stone-900/15 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <!-- Logo -->
+            <a href="/" class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-amber-800 via-orange-900 to-rose-900 bg-clip-text text-transparent shrink-0">
+                Ayana Chenalew Wakjira
+            </a>
 
-        <!-- Hamburger Button (Bilbila qofa irratti akka mul'atuuf 'md:hidden' jedhameera) -->
-        <button id="menu-btn" class="md:hidden text-stone-900 focus:outline-none">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
+            <!-- Hamburger Button (Mobile only) -->
+            <button id="menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden text-stone-900 focus:outline-none">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
 
-        <!-- Links (Screen gurguddaaf cinaatti tarreeffama, bilbilaaf ni dhokata) -->
-        <div id="menu" class="hidden md:flex flex-col md:flex-row absolute md:relative top-full left-0 w-full md:w-auto bg-[#FBD8BC] md:bg-transparent border-b md:border-none border-gray-800/80 p-6 md:p-0 space-y-4 md:space-y-0 md:space-x-6 text-xl text-stone-900 font-semibold shadow-md md:shadow-none items-center">
-            <a href="/#about" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg transition duration-200">About</a>
-            <a href="/#projects" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg transition duration-200">Projects</a>
-            <a href="/#contact" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg transition duration-200">Contact</a>
-            
-            {% if current_user.is_authenticated %}
+            <!-- Nav Links + Ask AI Button -->
+            <div id="menu" class="hidden md:flex flex-col md:flex-row absolute md:relative top-full left-0 w-full md:w-auto bg-[#FBD8BC] md:bg-transparent border-b md:border-none border-stone-900/15 p-6 md:p-0 space-y-4 md:space-y-0 md:space-x-5 text-lg md:text-xl text-stone-900 font-semibold shadow-md md:shadow-none items-center">
+                <a href="/#about" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg transition duration-200">About</a>
+                <a href="/#projects" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg transition duration-200">Projects</a>
+                <a href="/#contact" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg transition duration-200">Contact</a>
                 <a href="/dashboard" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg underline transition duration-200">Dashboard</a>
-            {% else %}
-                <a href="/dashboard" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg underline transition duration-200">Dashboard</a>
-            {% endif %}
+
+                <button id="ai-open-btn" type="button"
+                 class="relative inline-flex items-center gap-2 bg-stone-900 hover:bg-black text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 shrink-0 animate-bounce hover:animate-none">
+                  <!-- Online/Active pulsing dot -->
+                  <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                     <span>Ask AI</span>
+                   </button>
+
+            </div>
         </div>
-    </div>
-</nav>
-<!-- Flash Messages -->
+    </nav>
+
+    <!-- Flash Messages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
-        <div class="max-w-6xl mx-auto px-6 mt-4 relative z-50">
+        <div class="max-w-6xl mx-auto px-6 mt-4 relative z-30">
           {% for category, message in messages %}
             <div class="p-4 rounded-xl bg-indigo-950/90 border border-indigo-700 text-indigo-200 text-sm flex items-center justify-between shadow-lg">
-              <span>✨ {{ message }}</span>
+              <span>{{ message }}</span>
             </div>
           {% endfor %}
         </div>
       {% endif %}
     {% endwith %}
 
-    <!-- DYNAMIIC CONTENT BLOCK -->
+    <!-- DYNAMIC CONTENT BLOCK -->
     <main class="w-full px-4 md:px-8 relative z-10 flex-grow">
-     {% block content %}
-     {% endblock %}
+        {% block content %}
+        {% endblock %}
     </main>
 
     <!-- Footer -->
-    <footer class="border-t bg-[#FBD8BC] py-8 text-center text-stone-900 font-semibold shadow-sm mt-20 relative z-10">
+    <footer class="border-t border-stone-900/15 bg-[#FBD8BC] py-8 text-center text-stone-900 font-semibold shadow-sm mt-20 relative z-10">
         <p>&copy; 2026 Ayana Chenalew. Full-Stack Developer.</p>
     </footer>
 
-    <!-- JavaScript Menu Banuu fi Cufuuf -->
-<script>
-    const btn = document.getElementById('menu-btn');
-    const menu = document.getElementById('menu');
+    <!-- Wide AI Assistant Modal -->
+    <div id="ai-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-stone-950/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+        <div id="ai-panel" class="w-full max-w-3xl h-[82vh] max-h-[760px] bg-white border border-stone-200 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-3 bg-stone-50">
+                <div>
+                    <h2 id="ai-modal-title" class="text-base sm:text-lg font-bold text-stone-900">Ayana's AI Assistant</h2>
+                    <p class="text-xs text-stone-500">Afaan Oromoo · አማርኛ · English</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="ai-lang" class="sr-only">Language</label>
+                    <select id="ai-lang" class="text-xs sm:text-sm border border-stone-300 rounded-xl px-3 py-1.5 bg-white text-stone-800 focus:outline-none focus:border-stone-900">
+                        <option value="auto" selected>Auto</option>
+                        <option value="om">Afaan Oromoo</option>
+                        <option value="am">አማርኛ</option>
+                        <option value="en">English</option>
+                    </select>
+                    <button id="ai-clear-btn" type="button" class="text-xs font-medium text-stone-600 hover:text-stone-900 px-2.5 py-1.5 rounded-lg hover:bg-stone-200/70 transition">
+                        Clear
+                    </button>
+                    <button id="ai-close-btn" type="button" aria-label="Close AI Modal" class="text-stone-500 hover:text-stone-900 px-2 py-1 rounded-lg hover:bg-stone-200/70 text-xl leading-none transition">
+                        &times;
+                    </button>
+                </div>
+            </div>
 
-    btn.addEventListener('click', () => {
-        menu.classList.toggle('hidden');
-    });
-</script>
+            <!-- Scrollable Conversation Area -->
+            <div id="ai-messages" class="flex-1 p-5 sm:p-6 overflow-y-auto space-y-4 bg-[#fffffc]">
+                <div class="mr-auto max-w-[90%] bg-stone-100 border border-stone-200 text-stone-800 rounded-2xl px-4 py-3 text-sm leading-relaxed">
+                    Akkam! Waa'ee pirojeektota Ayana, dandeettii isaa, ykn carraa hojii na gaafadhu. · ሰላም! · Hi!
+                </div>
+            </div>
 
-    <!-- Main JavaScript File -->
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+            <!-- Composer -->
+            <form id="ai-form" class="p-4 border-t border-stone-200 bg-white flex items-end gap-3">
+                <textarea id="ai-input" rows="2" required
+                    placeholder="Ask about projects, skills, or internships in Oromoo, Amharic, or English..."
+                    class="flex-1 text-sm border border-stone-300 rounded-2xl px-4 py-3 text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-900 resize-none"></textarea>
+                <button id="ai-send-btn" type="submit"
+                    class="bg-stone-900 hover:bg-black disabled:opacity-50 text-white text-sm font-semibold px-5 py-3 rounded-2xl transition shrink-0">
+                    Send
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById("menu-btn");
+        const menu = document.getElementById("menu");
+        if (menuBtn && menu) {
+            menuBtn.addEventListener("click", () => {
+                menu.classList.toggle("hidden");
+            });
+        }
+
+        // AI Modal controls
+        const aiOpenBtn = document.getElementById("ai-open-btn");
+        const aiCloseBtn = document.getElementById("ai-close-btn");
+        const aiClearBtn = document.getElementById("ai-clear-btn");
+        const aiModal = document.getElementById("ai-modal");
+        const aiForm = document.getElementById("ai-form");
+        const aiInput = document.getElementById("ai-input");
+        const aiSendBtn = document.getElementById("ai-send-btn");
+        const aiLang = document.getElementById("ai-lang");
+        const aiMessages = document.getElementById("ai-messages");
+
+        const WELCOME_HTML = `
+            <div class="mr-auto max-w-[90%] bg-stone-100 border border-stone-200 text-stone-800 rounded-2xl px-4 py-3 text-sm leading-relaxed">
+                Akkam! Waa'ee pirojeektota Ayana, dandeettii isaa, ykn carraa hojii na gaafadhu. · ሰላም! · Hi!
+            </div>
+        `;
+
+        function openAiModal() {
+            aiModal.classList.remove("hidden");
+            aiModal.classList.add("flex");
+            document.body.classList.add("overflow-hidden");
+            if (menu && window.innerWidth < 768) {
+                menu.classList.add("hidden");
+            }
+            setTimeout(() => aiInput.focus(), 50);
+        }
+
+        function closeAiModal() {
+            aiModal.classList.add("hidden");
+            aiModal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        aiOpenBtn.addEventListener("click", openAiModal);
+        aiCloseBtn.addEventListener("click", closeAiModal);
+
+        aiModal.addEventListener("click", (e) => {
+            if (e.target === aiModal) {
+                closeAiModal();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !aiModal.classList.contains("hidden")) {
+                closeAiModal();
+            }
+        });
+
+        aiClearBtn.addEventListener("click", () => {
+            aiMessages.innerHTML = WELCOME_HTML;
+        });
+
+        function appendBubble(text, isUser) {
+            const div = document.createElement("div");
+            div.className = isUser
+                ? "ml-auto max-w-[82%] bg-stone-900 text-white rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words shadow-sm"
+                : "mr-auto max-w-[92%] bg-stone-100 text-stone-900 border border-stone-200 rounded-2xl px-4 py-3.5 text-sm leading-relaxed whitespace-pre-wrap break-words";
+            div.textContent = text;
+            aiMessages.appendChild(div);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+            return div;
+        }
+
+        // Submit on Enter (without Shift), allow Shift+Enter for newline
+        aiInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                aiForm.requestSubmit();
+            }
+        });
+
+        let isSending = false;
+
+        aiForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (isSending) return;
+
+            const question = aiInput.value.trim();
+            if (!question) return;
+
+            isSending = true;
+            aiSendBtn.disabled = true;
+
+            appendBubble(question, true);
+            aiInput.value = "";
+            const loadingBubble = appendBubble("Yaadaa jira...", false);
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 30000);
+
+            try {
+                const res = await fetch("/ask-ai", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        question,
+                        lang: aiLang ? aiLang.value : "auto"
+                    }),
+                    signal: controller.signal
+                });
+
+                const rawText = await res.text();
+                let data = {};
+                try {
+                    data = JSON.parse(rawText);
+                } catch {
+                    data = { answer: rawText };
+                }
+
+                const reply = data.answer || data.reply || data.text || data.error || "Deebii duwwaa dhufe.";
+                loadingBubble.textContent = reply;
+            } catch (err) {
+                loadingBubble.textContent = err.name === "AbortError"
+                    ? "Yeroon dheerate (timeout). Irra deebi'ii yaali."
+                    : "Connection error: " + err.message;
+            } finally {
+                clearTimeout(timeoutId);
+                isSending = false;
+                aiSendBtn.disabled = false;
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+                aiInput.focus();
+            }
+        });
+    </script>
 </body>
 </html>
