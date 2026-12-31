@@ -73,7 +73,6 @@
             </div>
         </div>
 
-
         <!-- Right Column: Card Graphic -->
         <div class="lg:w-5/12 flex justify-center w-full">
             <div
@@ -101,6 +100,276 @@
             </div>
         </div>
     </section>
+
+    <!-- COMIC LANGUAGE ARENA: MASCOTS RUNNING FROM LEFT TO RIGHT INTO DEVELOPER'S LAPTOP -->
+    <section class="py-14 px-4 sm:px-6 lg:px-8 bg-[#fffffc] border-y border-stone-200">
+        <div class="max-w-6xl mx-auto space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Interactive Comic</p>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-stone-900">Pick Me!</h3>
+                </div>
+                <p class="text-xs font-medium text-stone-600">Hover to pause &bull; Leaping into your laptop</p>
+            </div>
+
+            <div
+                class="comic-stage relative w-full h-72 sm:h-80 rounded-3xl border-2 border-indigo-200/80 bg-gradient-to-br from-[#eef2ff] via-[#fef9c3]/50 to-[#ccfbf1]/70 overflow-hidden shadow-md">
+                <!-- Floor -->
+                <div
+                    class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-r from-amber-200/80 via-emerald-200/75 to-indigo-200/85 border-t-2 border-indigo-200/70">
+                </div>
+                <div class="floor-dashes absolute inset-x-0 bottom-7 h-1 opacity-70"></div>
+
+                <!-- Runners (Left -> Right) -->
+                <div class="mascot-lane absolute inset-0 bottom-7 pointer-events-none">
+                    <div class="runner" style="--delay: 0s; --badge: #fef08a; --ring: #f59e0b;">
+                        <div class="comic-bubble">"Pick me!"</div>
+                        <img src="{{ url_for('static', filename='images/mascots/python.png') }}" alt="Python"
+                            class="comic-mascot">
+                        <span class="runner-label bg-amber-300 text-stone-900">Python</span>
+                    </div>
+
+                    <div class="runner" style="--delay: -1.6s; --badge: #c7d2fe; --ring: #6366f1;">
+                        <div class="comic-bubble">"Server king!"</div>
+                        <img src="{{ url_for('static', filename='images/mascots/php.png') }}" alt="PHP"
+                            class="comic-mascot">
+                        <span class="runner-label bg-indigo-300 text-stone-900">PHP</span>
+                    </div>
+
+                    <div class="runner" style="--delay: -3.2s; --badge: #fde047; --ring: #eab308;">
+                        <div class="comic-bubble">"Use me!"</div>
+                        <img src="{{ url_for('static', filename='images/mascots/js.png') }}" alt="JavaScript"
+                            class="comic-mascot">
+                        <span class="runner-label bg-yellow-300 text-stone-900">JS</span>
+                    </div>
+
+                    <div class="runner" style="--delay: -4.8s; --badge: #99f6e4; --ring: #14b8a6;">
+                        <div class="comic-bubble">"Full stack!"</div>
+                        <img src="{{ url_for('static', filename='images/mascots/mern.png') }}" alt="MERN"
+                            class="comic-mascot">
+                        <span class="runner-label bg-teal-300 text-stone-900">MERN</span>
+                    </div>
+
+                    <div class="runner" style="--delay: -6.4s; --badge: #bbf7d0; --ring: #22c55e;">
+                        <div class="comic-bubble">"user freindly!"</div>
+                        <img src="{{ url_for('static', filename='images/mascots/android.png') }}" alt="Android"
+                            class="comic-mascot">
+                        <span class="runner-label bg-emerald-300 text-stone-900">Android</span>
+                    </div>
+
+                    <div class="runner" style="--delay: -8.0s; --badge: #bae6fd; --ring: #0ea5e9;">
+                        <div class="comic-bubble">"1 code, all!"</div>
+                        <img src="{{ url_for('static', filename='images/mascots/flutter.png') }}" alt="Flutter"
+                            class="comic-mascot">
+                        <span class="runner-label bg-sky-300 text-stone-900">Flutter</span>
+                    </div>
+
+                    <div class="runner" style="--delay: -9.6s; --badge: #fecdd3; --ring: #f43f5e;">
+                        <div class="comic-bubble">"Strongest!"</div>
+                        <img src="{{ url_for('static', filename='images/mascots/java.png') }}" alt="Java"
+                            class="comic-mascot">
+                        <span class="runner-label bg-rose-300 text-stone-900">Java</span>
+                    </div>
+                </div>
+
+                <!-- Developer with Laptop (No White Card, Aligned on the Same Track) -->
+                <div class="absolute right-3 sm:right-8 bottom-3 z-30 flex flex-col items-center pointer-events-none">
+                    <div
+                        class="dev-bubble mb-1 px-3.5 py-1 rounded-full bg-[#C7BBFC] border-2 border-indigo-900/80 shadow text-xs font-extrabold text-stone-900 whitespace-nowrap">
+                        "Hmm… right tool for the job!"
+                    </div>
+                    <div class="relative">
+                        <!-- Subtle screen drop-zone glow so runners visibly land on the screen -->
+                        <div
+                            class="screen-drop-zone absolute -top-2 left-1 w-16 h-12 rounded-2xl bg-indigo-400/25 blur-md -z-10">
+                        </div>
+                        <img src="{{ url_for('static', filename='images/mascots/person.png') }}"
+                            alt="Developer with laptop" class="person-mascot w-36 sm:w-44 h-36 sm:h-44 object-contain">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .person-mascot {
+            mix-blend-mode: multiply;
+            filter: drop-shadow(0 8px 12px rgba(30, 27, 75, 0.16));
+        }
+
+        .screen-drop-zone {
+            animation: screen-pulse 1.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes screen-pulse {
+            from {
+                opacity: 0.35;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 0.85;
+                transform: scale(1.08);
+            }
+        }
+
+        .floor-dashes {
+            background-image: repeating-linear-gradient(to right, #4f46e5 0 18px, transparent 18px 34px);
+        }
+
+        .runner {
+            position: absolute;
+            left: -110px;
+            bottom: 8px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: run-and-leap 11.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            animation-delay: var(--delay);
+        }
+
+        .comic-stage:hover .runner,
+        .comic-stage:hover .comic-mascot {
+            animation-play-state: paused;
+        }
+
+        .comic-bubble {
+            font-size: 11px;
+            font-weight: 800;
+            color: #1c1917;
+            background: var(--badge);
+            border: 2px solid var(--ring);
+            border-radius: 999px;
+            padding: 2px 9px;
+            margin-bottom: 4px;
+            white-space: nowrap;
+        }
+
+        .comic-mascot {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            animation: mascot-hop 0.42s ease-in-out infinite alternate;
+        }
+
+        .runner-label {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(28, 25, 23, 0.2);
+            margin-top: 2px;
+        }
+
+        /* Run left -> right, arc OVER the developer, then DROP down onto the laptop screen */
+        @keyframes run-and-leap {
+            0% {
+                transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+                opacity: 0;
+            }
+
+            8% {
+                opacity: 1;
+            }
+
+            60% {
+                transform: translateX(54vw) translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+
+            72% {
+                /* Ol ka'anii irraan utaalu */
+                transform: translateX(65vw) translateY(-96px) scale(1.06) rotate(-10deg);
+                opacity: 1;
+            }
+
+            83% {
+                /* Screen computer irra gadi bu'u */
+                transform: translateX(73vw) translateY(-42px) scale(0.56) rotate(16deg);
+                opacity: 0.92;
+            }
+
+            91% {
+                /* Screen keessa lixanii badu */
+                transform: translateX(76vw) translateY(-28px) scale(0.18) rotate(24deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(76vw) translateY(-28px) scale(0.15);
+                opacity: 0;
+            }
+        }
+
+        @keyframes mascot-hop {
+            from {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            to {
+                transform: translateY(-8px) rotate(3deg);
+            }
+        }
+
+        .dev-bubble {
+            animation: dev-bob 2.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes dev-bob {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .comic-mascot {
+                width: 58px;
+                height: 58px;
+            }
+
+            @keyframes run-and-leap {
+                0% {
+                    transform: translateX(0) translateY(0) scale(0.9) rotate(0deg);
+                    opacity: 0;
+                }
+
+                9% {
+                    opacity: 1;
+                }
+
+                58% {
+                    transform: translateX(48vw) translateY(0) scale(0.9) rotate(0deg);
+                    opacity: 1;
+                }
+
+                72% {
+                    transform: translateX(60vw) translateY(-76px) scale(0.95) rotate(-10deg);
+                    opacity: 1;
+                }
+
+                84% {
+                    transform: translateX(70vw) translateY(-32px) scale(0.52) rotate(14deg);
+                    opacity: 0.9;
+                }
+
+                92% {
+                    transform: translateX(74vw) translateY(-20px) scale(0.16) rotate(22deg);
+                    opacity: 0;
+                }
+
+                100% {
+                    transform: translateX(74vw) translateY(-20px) scale(0.15);
+                    opacity: 0;
+                }
+            }
+        }
+    </style>
 
     <!-- PROJECTS SECTION -->
     <section id="projects" class="py-16 px-4 sm:px-6 lg:px-8 space-y-10 bg-[#F7F6F3] border-t border-stone-200">
