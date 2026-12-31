@@ -22,12 +22,24 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "my-portfolio-secret-key-12345")
 
 # Local irratti SQLite, Render/Neon irratti DATABASE_URL (PostgreSQL) fayyadama
-database_url = os.environ.get("DATABASE_URL", "sqlite:///database.db")
-if database_url.startswith("postgres://"):
-    database_url = database_url.replace("postgres://", "postgresql://", 1)
+database_url = os.environ.get("DATABASE_URL")
 
-app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+if database_url:
+    # SQLAlchemy haaraa waliin akka wal simuuf postgres:// gara postgresql:// jijjiiri
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql://", 1)
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+else:
+    # Local irratti yoo DATABASE_URL hin jiraanne SQLite fayyadami
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
+
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+# Connection pool-n Neon irratti akka hin cinne (recommended)
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "pool_pre_ping": True,
+    "pool_recycle": 300,
+}
 
 db = SQLAlchemy(app)
 
