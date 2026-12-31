@@ -23,7 +23,6 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "my-portfolio-secret-key
 
 # Local irratti SQLite, Render/Neon irratti DATABASE_URL (PostgreSQL) fayyadama
 database_url = os.environ.get("DATABASE_URL")
-
 if database_url:
     if database_url.startswith("postgres://"):
         database_url = database_url.replace("postgres://", "postgresql://", 1)
@@ -37,7 +36,6 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_pre_ping": True,
     "pool_recycle": 300,
 }
-
 db = SQLAlchemy(app)
 
 
