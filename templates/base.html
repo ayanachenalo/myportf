@@ -37,6 +37,11 @@
                 <a href="/#projects" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg transition duration-200">Projects</a>
                 <a href="/#contact" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg transition duration-200">Contact</a>
                 <a href="/dashboard" class="hover:bg-[#f8c49b] px-3 py-2 rounded-lg underline transition duration-200">Dashboard</a>
+                 <button id="header-contact-btn" type="button"
+                   class="px-5 py-2.5 rounded-xl bg-[#C7BBFC] hover:bg-[#b5a3fa] text-stone-900 font-semibold text-sm border border-indigo-200 shadow-sm transition shrink-0">
+                    Message for Me
+                    </button>
+
 
                 <button id="ai-open-btn" type="button"
                  class="relative inline-flex items-center gap-2 bg-stone-900 hover:bg-black text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 shrink-0 animate-bounce hover:animate-none">
@@ -255,6 +260,56 @@
                 aiInput.focus();
             }
         });
+
+        //mesage me button js 
+    
+    (function () {
+        const headerContactBtn = document.getElementById("header-contact-btn");
+        const contactOpenBtn = document.getElementById("contact-open-btn");
+        const contactModal = document.getElementById("contact-modal");
+        const contactCloseBtn = document.getElementById("contact-close-btn");
+        const contactCancelBtn = document.getElementById("contact-cancel-btn");
+        const contactName = document.getElementById("contact-name");
+        const mobileMenu = document.getElementById("menu");
+
+        function openContactModal() {
+            if (!contactModal) {
+                window.location.href = "/#contact";
+                return;
+            }
+            contactModal.classList.remove("hidden");
+            contactModal.classList.add("flex");
+            document.body.classList.add("overflow-hidden");
+            if (mobileMenu && window.innerWidth < 768) {
+                mobileMenu.classList.add("hidden");
+            }
+            setTimeout(() => contactName && contactName.focus(), 50);
+        }
+
+        function closeContactModal() {
+            if (!contactModal) return;
+            contactModal.classList.add("hidden");
+            contactModal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        headerContactBtn?.addEventListener("click", openContactModal);
+        contactOpenBtn?.addEventListener("click", openContactModal);
+        contactCloseBtn?.addEventListener("click", closeContactModal);
+        contactCancelBtn?.addEventListener("click", closeContactModal);
+
+        contactModal?.addEventListener("click", (e) => {
+            if (e.target === contactModal) closeContactModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && contactModal && !contactModal.classList.contains("hidden")) {
+                closeContactModal();
+            }
+        });
+    })();
+
+
     </script>
 </body>
 </html>
