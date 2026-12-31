@@ -1,12 +1,5 @@
 import os
-app = Flask(__name__)
 import traceback
-import os
-from flask import Flask, render_template, request, jsonify, redirect, url_for, flash
-from flask_sqlalchemy import SQLAlchemy
-
-
-
 
 from flask import Flask, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import (
@@ -21,10 +14,7 @@ from flask_sqlalchemy import SQLAlchemy
 from google import genai
 from werkzeug.security import check_password_hash, generate_password_hash
 
-# ---------------------------------------------------------------------------
 # 1. APP & DATABASE CONFIGURATION
-# ---------------------------------------------------------------------------
-
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "my-portfolio-secret-key-12345")
 
@@ -46,10 +36,7 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 
 db = SQLAlchemy(app)
 
-# ---------------------------------------------------------------------------
 # 2. AI ASSISTANT CONFIGURATION
-# ---------------------------------------------------------------------------
-
 PORTFOLIO_CONTEXT = """
 You are the official AI Assistant on the portfolio website of Ayana Chenalo (legal name: Ayana Chenalew Wakjira).
 Answer questions accurately, deeply, and professionally in the SAME language the user asks in:
@@ -104,10 +91,7 @@ Afaan Oromoo, Amharic (አማርኛ), or English.
 - If a question asks for details not confirmed above (like private source code, pricing, or exact phone number), politely say so and invite the visitor to reach out via the Contact section on the portfolio.
 """
 
-# ---------------------------------------------------------------------------
 # 3. DATABASE MODELS
-# ---------------------------------------------------------------------------
-
 
 class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -131,9 +115,7 @@ class Message(db.Model):
     message = db.Column(db.Text, nullable=False)
 
 
-# ---------------------------------------------------------------------------
 # 4. FLASK-LOGIN CONFIGURATION
-# ---------------------------------------------------------------------------
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -144,31 +126,26 @@ login_manager.login_view = "login"
 def load_user(user_id):
     return db.session.get(User, int(user_id))
 
-
-# ---------------------------------------------------------------------------
 # 5. INITIALIZE DATABASE & DEFAULT ADMIN USER
-# ---------------------------------------------------------------------------
 
 with app.app_context():
-    db.create_all()
-    if not User.query.filter_by(username="ayana").first():
-        hashed_password = generate_password_hash("password123", method="scrypt")
-        admin_user = User(username="ayana", password_hash=hashed_password)
-        db.session.add(admin_user)
-        db.session.commit()
+    try:
+        db.create_all()
+        if not User.query.filter_by(username="ayana").first():
+            hashed_password = generate_password_hash("password123", method="scrypt")
+            admin_user = User(username="ayana", password_hash=hashed_password)
+            db.session.add(admin_user)
+            db.session.commit()
+    except Exception as exc:
+        print(f"DB init warning: {exc}")
 
-# ---------------------------------------------------------------------------
+
 # 6. APPLICATION ROUTES
-# ---------------------------------------------------------------------------
-
 
 @app.route("/")
 def home():
     projects = Project.query.all()
     return render_template("index.html", projects=projects)
-
-
-
 
 
 def build_projects_context():
@@ -333,10 +310,7 @@ def logout():
     flash("Keessaa baataniirtu.", "info")
     return redirect(url_for("login"))
 
-
-# ---------------------------------------------------------------------------
 # 7. SERVER ENTRYPOINT
-# ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
